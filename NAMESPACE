@@ -31,6 +31,8 @@ export(
   "cjm.oem",
   "cjmage2len",
   "exejjms",
+  "F38",
+  "FN",
   "fwdmov",
   "fwdmov.om",
   "get_os",
@@ -51,4 +53,5 @@ export(
   "readMod",
   "readRep",
   "runjjms",
-  "slick_performance")
+  "slick_performance",
+  "VB2025")
