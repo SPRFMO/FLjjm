@@ -11,12 +11,14 @@ library(mse)
 
 data(statistics, package="mse")
 
-statistics <- statistics[c("SB", "SBMSY", "PSBMSY", "PSBlim", "SB0", "R", 
+statistics <- statistics[c("SB", "SBMSY", "PSBMSY", "SB0", "R", 
   "F", "FMSY", "HR", "PFMSY", "green", "red", "orange", "yellow", "C",
   "CPUE", "IACC")]
 
-# DEFINE Blim as 10% B0
-statistics$PSBlim[[1]]  <- ~yearMeans((SB/(SB0 * 0.10)) > 1)
+# DEFINE Blim as 10% dSB0
+statistics$PSBlim <- list(~yearMeans((SB/(dSB0 * 0.08)) > 1),
+  name= "P(SB>SB[limit])",
+  desc="Probability that spawner biomass is above SBlim")
 
 # P(C < target), needs tracking['decision.hcr',]
 statistics$PCtarget <- list(~yearMeans(rule.hcr > 1), name="P(C<target)",
@@ -42,7 +44,7 @@ statistics$VB2025 <- list(~VB2025, name="VB/VB[2025]",
 
 statistics$UMSY <- list(~VB/MSY, name="UMSY", desc="Vulnerable biomass relative to MSY level")
 
-# SB0MSY
+# SB0MSY, \frac{SB}{\left(\dfrac{SB_{MSY}}{SB_0}\right) \times dSB_0}
 statistics$SB0MSY <- list(~SB / ((SBMSY / SB0) * dSB0), name="SB0MSY",
   desc="Spawning biomass relative to MSY computed over dynamic unfished SB0")
 
