@@ -15,6 +15,10 @@ statistics <- statistics[c("SB", "SBMSY", "PSBMSY", "SB0", "R",
   "F", "FMSY", "HR", "PFMSY", "green", "red", "orange", "yellow", "C",
   "CPUE", "IACC")]
 
+# CHANGE name of C and SB
+statistics$C$name <- "C (kt)"
+statistics$SB$name <- "SB (kt)"
+
 # DEFINE Blim as 10% dSB0
 statistics$PSBlim <- list(~yearMeans((SB/(dSB0 * 0.08)) > 1),
   name= "P(SB>SB[limit])",
